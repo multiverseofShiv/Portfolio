@@ -3,26 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ravyendra Singh — GenAI Engineer</title>
+<title>Ravyendra Singh — Gen AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root {
-  --bg: #f9f8f5;
-  --surface: #f2f1ec;
-  --text: #181816;
-  --muted: #6a6a62;
-  --faint: #b0afa8;
-  --accent: #1a5c38;
-  --accent-bg: #eaf3ee;
-  --border: #e4e3dc;
-  --border-mid: #ccccc4;
+  --bg: #f6f7fb;
+  --surface: #eceff6;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(246, 247, 251, 0.88);
+  --text: #111827;
+  --muted: #4b5563;
+  --faint: #6b7280;
+  --accent: #2b45d4;
+  --accent-hover: #1e33a8;
+  --accent-bg: #eef1fd;
+  --accent-border: #c5d0f9;
+  --border: #e2e6f0;
+  --border-mid: #cbd2e1;
   --sans: 'DM Sans', sans-serif;
   --serif: 'Lora', serif;
   --mono: 'JetBrains Mono', monospace;
-  --max: 760px;
+  --max: 800px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0f17;
+  --surface: #141926;
+  --card-bg: #111622;
+  --nav-bg: rgba(12, 15, 23, 0.88);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #6c8cff;
+  --accent-hover: #8ca6ff;
+  --accent-bg: rgba(108, 140, 255, 0.12);
+  --accent-border: rgba(108, 140, 255, 0.3);
+  --border: #1e2638;
+  --border-mid: #2d374e;
 }
 
 html { scroll-behavior: smooth; }
@@ -34,6 +54,19 @@ body {
   font-size: 15.5px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ── SCROLL PROGRESS ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 200;
+  transition: width 0.08s linear;
 }
 
 /* ── NAV ── */
@@ -41,7 +74,7 @@ nav {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  background: rgba(249,248,245,0.88);
+  background: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -49,7 +82,8 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 clamp(1.5rem, 5vw, 3rem);
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .nav-logo {
@@ -59,27 +93,20 @@ nav {
   color: var(--accent);
   text-decoration: none;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   list-style: none;
   align-items: center;
-}
-
-.contact-email {
-  margin-top: 1.5rem;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.contact-email hr {
-  border: none;
-  border-top: 1px solid var(--border-mid);
-  margin-top: 6px;
-  width: fit-content;;
 }
 
 .nav-links a {
@@ -91,46 +118,77 @@ nav {
   letter-spacing: 0.01em;
 }
 
-.nav-links a:hover { color: var(--text); }
+.nav-links a:hover,
+.nav-links a.active { color: var(--text); font-weight: 500; }
 
 .nav-links .cta {
   color: var(--accent);
   font-weight: 500;
 }
 
+.nav-links .cta:hover {
+  color: var(--accent-hover);
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* ── LAYOUT ── */
 main {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 clamp(1.5rem, 5vw, 2rem);
+  padding: 0 clamp(1.25rem, 5vw, 2rem);
 }
 
 section {
-  padding: 5rem 0;
+  padding: 4.75rem 0;
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
 }
 
 section:last-of-type { border-bottom: none; }
 
 /* ── HERO ── */
 #hero {
-  padding-top: 9rem;
-  padding-bottom: 5rem;
+  padding-top: 8.5rem;
+  padding-bottom: 4.75rem;
   border-bottom: 1px solid var(--border);
 }
 
 .availability-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 12px;
   font-family: var(--mono);
   color: var(--accent);
   background: var(--accent-bg);
-  border: 1px solid #b8dcc7;
+  border: 1px solid var(--accent-border);
   border-radius: 100px;
-  padding: 4px 12px;
-  margin-bottom: 2rem;
+  padding: 4px 13px;
+  margin-bottom: 1.75rem;
   letter-spacing: 0.02em;
 }
 
@@ -143,14 +201,14 @@ section:last-of-type { border-bottom: none; }
 }
 
 @keyframes pulse {
-  0%,100%{opacity:1} 50%{opacity:0.4}
+  0%,100%{opacity:1} 50%{opacity:0.35}
 }
 
 .hero-title {
   font-family: var(--serif);
-  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-size: clamp(2.35rem, 5vw, 3.35rem);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.16;
   letter-spacing: -0.02em;
   margin-bottom: 1.25rem;
   color: var(--text);
@@ -164,17 +222,17 @@ section:last-of-type { border-bottom: none; }
 .hero-desc {
   font-size: 16px;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 600px;
   line-height: 1.8;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .hero-stats {
-  display: flex;
-  gap: 2.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--border);
 }
 
@@ -182,37 +240,39 @@ section:last-of-type { border-bottom: none; }
 
 .stat-num {
   font-family: var(--serif);
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   font-weight: 600;
   color: var(--text);
-  line-height: 1;
-  margin-bottom: 3px;
+  line-height: 1.1;
+  margin-bottom: 4px;
 }
 
 .stat-label {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--faint);
   font-family: var(--mono);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 14px;
   font-weight: 500;
-  padding: 10px 22px;
+  padding: 10px 20px;
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.2s;
   font-family: var(--sans);
+  cursor: pointer;
 }
 
 .btn-primary {
@@ -222,7 +282,9 @@ section:last-of-type { border-bottom: none; }
 }
 
 .btn-primary:hover {
-  background: #2a2a26;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .btn-ghost {
@@ -232,8 +294,23 @@ section:last-of-type { border-bottom: none; }
 }
 
 .btn-ghost:hover {
-  border-color: var(--text);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.btn-copy {
   background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 10px 14px;
+}
+
+.btn-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* ── SECTION HEADERS ── */
@@ -243,7 +320,7 @@ section:last-of-type { border-bottom: none; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .section-title {
@@ -252,7 +329,7 @@ section:last-of-type { border-bottom: none; }
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
 }
 
 .section-title em {
@@ -263,32 +340,39 @@ section:last-of-type { border-bottom: none; }
 .section-sub {
   font-size: 14.5px;
   color: var(--muted);
-  margin-bottom: 3rem;
-  max-width: 500px;
+  margin-bottom: 2.75rem;
+  max-width: 540px;
 }
 
 /* ── EXPERIENCE ── */
-.exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
-
-.exp-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-}
-
-.exp-header {
+.exp-company-bar {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .exp-company {
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 16.5px;
   color: var(--text);
+}
+
+.exp-role {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.exp-meta-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
 }
 
 .exp-badge {
@@ -296,37 +380,127 @@ section:last-of-type { border-bottom: none; }
   font-family: var(--mono);
   color: var(--accent);
   background: var(--accent-bg);
-  border: 1px solid #b8dcc7;
+  border: 1px solid var(--accent-border);
   border-radius: 4px;
   padding: 2px 8px;
   white-space: nowrap;
-}
-
-.exp-role {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 0.25rem;
 }
 
 .exp-period {
   font-size: 12px;
   font-family: var(--mono);
   color: var(--faint);
-  margin-bottom: 1rem;
+}
+
+.engagement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.engagement-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.6rem 1.75rem;
+  transition: border-color 0.2s ease, background 0.25s ease;
+}
+
+.engagement-card:hover {
+  border-color: var(--accent-border);
+}
+
+.engagement-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.engagement-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.engagement-client {
+  font-size: 11.5px;
+  font-family: var(--mono);
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.engagement-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 1.15rem;
+}
+
+/* ── ARCHITECTURE FLOW ── */
+.arch-flow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.arch-step {
+  flex: 1 1 130px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+}
+
+.arch-step-kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.arch-step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.arch-arrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--faint);
+  flex-shrink: 0;
 }
 
 .exp-bullets {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
   padding-left: 0;
+  margin-bottom: 1.15rem;
 }
 
 .exp-bullets li {
   font-size: 14px;
   color: var(--muted);
-  padding-left: 1.2rem;
+  padding-left: 1.15rem;
   position: relative;
   line-height: 1.65;
 }
@@ -346,10 +520,30 @@ section:last-of-type { border-bottom: none; }
   font-weight: 500;
 }
 
-.exp-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
+.exp-bullets code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ── TAGS ── */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
 }
 
 /* ── PROJECTS ── */
@@ -361,7 +555,7 @@ section:last-of-type { border-bottom: none; }
 
 .project-item {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 44px 1fr auto;
   gap: 0 1rem;
   align-items: start;
   padding: 1.5rem 0;
@@ -382,33 +576,22 @@ section:last-of-type { border-bottom: none; }
 }
 
 .project-name {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 500;
   color: var(--text);
   margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.project-item:hover .project-name {
+  color: var(--accent);
 }
 
 .project-desc {
   font-size: 13.5px;
   color: var(--muted);
   line-height: 1.65;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.tag {
-  font-size: 11px;
-  font-family: var(--mono);
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 2px 8px;
+  margin-bottom: 10px;
 }
 
 .project-arrow {
@@ -426,26 +609,28 @@ section:last-of-type { border-bottom: none; }
 /* ── STACK ── */
 .stack-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .stack-cell {
-  background: var(--bg);
-  padding: 1.25rem 1.5rem;
+  background: var(--card-bg);
+  padding: 1.25rem 1.45rem;
+  transition: background 0.25s ease;
 }
 
 .stack-cat {
   font-size: 11px;
   font-family: var(--mono);
-  color: var(--faint);
+  color: var(--accent);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
+  font-weight: 500;
 }
 
 .stack-items {
@@ -458,18 +643,18 @@ section:last-of-type { border-bottom: none; }
 .edu-card {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1.75rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: 10px;
+  background: var(--card-bg);
 }
 
 .edu-degree {
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 15.5px;
   margin-bottom: 4px;
 }
 
@@ -507,11 +692,11 @@ section:last-of-type { border-bottom: none; }
 /* ── CONTACT ── */
 #contact {
   border-bottom: none;
-  padding-bottom: 2rem;
+  padding-bottom: 2.5rem;
 }
 
 .contact-inner {
-  max-width: 500px;
+  max-width: 560px;
 }
 
 .contact-title {
@@ -531,20 +716,43 @@ section:last-of-type { border-bottom: none; }
 .contact-desc {
   font-size: 14.5px;
   color: var(--muted);
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   line-height: 1.8;
+}
+
+.contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+.contact-direct a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-mid);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-direct a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .contact-links {
   display: flex;
-  gap: 1rem;
+  gap: 0.85rem;
   flex-wrap: wrap;
 }
 
 /* ── FOOTER ── */
 footer {
   border-top: 1px solid var(--border);
-  padding: 3rem clamp(1.5rem, 5vw, 2rem);
+  padding: 2.75rem clamp(1.25rem, 5vw, 2rem);
   max-width: var(--max);
   margin: 0 auto;
   display: flex;
@@ -574,7 +782,7 @@ footer {
   transition: color 0.2s;
 }
 
-.footer-links a:hover { color: var(--text); }
+.footer-links a:hover { color: var(--accent); }
 
 .footer-copy {
   font-size: 12px;
@@ -595,33 +803,53 @@ footer {
   transform: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
+  .nav-links .hide-sm { display: none; }
+  .nav-right { gap: 1rem; }
   .nav-links { gap: 1rem; }
-  .hero-stats { gap: 1.5rem; }
-  .project-item { grid-template-columns: 36px 1fr auto; }
-  .edu-stat { display: none; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .exp-meta-right { align-items: flex-start; }
+  .engagement-card { padding: 1.25rem; }
+  .project-item { grid-template-columns: 32px 1fr auto; }
+  .arch-arrow { display: none; }
 }
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">Ravyendra Singh</a>
-  <ul class="nav-links">
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="mailto:ravyendrasingh@gmail.com" class="cta">Say hello →</a></li>
-  </ul>
+  <a class="nav-logo" href="#hero">Ravyendra Singh</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li class="hide-sm"><a href="#education">Education</a></li>
+      <li><a href="#contact" class="cta">Say hello →</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </div>
 </nav>
 
 <main>
 
   <!-- HERO -->
   <section id="hero">
-    <div class="availability-pill">Open to opportunities</div>
-    <h1 class="hero-title">GenAI engineer.<br><em>Shipping LLM systems.</em></h1>
+    <div class="availability-pill">Open to opportunities · Bengaluru, India</div>
+    <h1 class="hero-title">Gen AI engineer.<br><em>Shipping agentic LLM systems.</em></h1>
     <p class="hero-desc">
-      2 years of production experience building RAG pipelines, multi-agent orchestration, fine-tuning workflows, and cloud-deployed AI — end to end. Turning research into reliable products.
+      ~2 years building production LLM and agentic AI systems — multi-agent orchestration, enterprise RAG, and domain SLM fine-tuning. Shipped an agentic AML alert-optimization layer for US Bank cutting analyst false positives by ~29% with zero false negatives, plus DocMind, an internal enterprise RAG platform.
     </p>
     <div class="hero-stats">
       <div class="stat">
@@ -629,81 +857,136 @@ footer {
         <span class="stat-label">Years Experience</span>
       </div>
       <div class="stat">
-        <span class="stat-num">70%</span>
-        <span class="stat-label">Migration Effort Saved</span>
+        <span class="stat-num">160K/mo</span>
+        <span class="stat-label">AML Alerts Processed</span>
       </div>
       <div class="stat">
-        <span class="stat-num">94%</span>
-        <span class="stat-label">Router Accuracy</span>
+        <span class="stat-num">~29%</span>
+        <span class="stat-label">False Positives Cut</span>
       </div>
       <div class="stat">
-        <span class="stat-num">New Delhi</span>
-        <span class="stat-label">Based In</span>
+        <span class="stat-num">0</span>
+        <span class="stat-label">False Negatives (Eval)</span>
       </div>
     </div>
     <div class="hero-actions">
       <a href="#experience" class="btn btn-primary">View My Work →</a>
-      <a href="mailto:ravyendrasingh@gmail.com" class="btn btn-ghost">Get in Touch</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <button type="button" class="btn btn-copy" id="copyEmailBtn" data-email="ravyendrasingh@gmail.com">Copy email</button>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience">
     <p class="section-label">Experience</p>
-    <h2 class="section-title">Selected <em>work.</em></h2>
-    <p class="section-sub">Production AI shipped to real engineering teams.</p>
+    <h2 class="section-title">Production <em>work.</em></h2>
+    <p class="section-sub">Enterprise AI systems built for scale, auditability, and real-world deployment.</p>
 
-    <div class="exp-list">
-
-      <div class="exp-card fade-in">
-        <div class="exp-header">
-          <span class="exp-company">Wipro</span>
-          <span class="exp-badge">Current</span>
-        </div>
-        <div class="exp-role">Gen AI Engineer · Bengaluru</div>
-        <div class="exp-period">Oct 2024 — Present</div>
-        <ul class="exp-bullets">
-          <li>Designed <strong>Reframe.ai</strong>, a 5-phase prompt-chained legacy code modernisation pipeline generalised across Oracle Forms, COBOL, PL/SQL, VB6 → Java/Spring Boot, Python, .NET — cutting manual migration effort by an estimated <strong>70%</strong> on pilot codebases.</li>
-          <li>Introduced a <strong>structured JSON Knowledge Library</strong> extraction stage before code generation plus a Reflexion-style self-critique loop (generate → critique → refine), lifting end-to-end correctness from <strong>~70% to ~90%</strong>.</li>
-          <li>Solved context-window overflow for <strong>10K+ line files</strong> via token-aware chunking with a <code>chunks.csv</code> manifest, reducing hallucinated cross-references by <strong>~60%</strong>.</li>
-          <li>Productized with <strong>Streamlit UI</strong>, YAML-driven config, ThreadPoolExecutor parallelism, phase-level resumability, and opt-in sub-pipelines (Validation, BRD/User Stories, UML, Executive Summary); delivered to client engineering teams.</li>
-        </ul>
+    <div class="exp-company-bar fade-in">
+      <div>
+        <div class="exp-company">Wipro</div>
+        <div class="exp-role">Gen AI Engineer · Bengaluru, India</div>
       </div>
+      <div class="exp-meta-right">
+        <span class="exp-badge">Current</span>
+        <span class="exp-period">Oct 2024 — Present</span>
+      </div>
+    </div>
+
+    <div class="engagement-list">
+
+      <!-- Engagement 1: US Bank AML -->
+      <article class="engagement-card fade-in">
+        <div class="engagement-top">
+          <h3 class="engagement-title">AML Agentic Alert Optimization</h3>
+          <span class="engagement-client">US Bank</span>
+        </div>
+        <p class="engagement-sub">False-positive reduction for transaction monitoring at 160K alerts/month.</p>
+
+        <div class="arch-flow" aria-label="AML Agentic Architecture Flow">
+          <div class="arch-step">
+            <div class="arch-step-kicker">01 · Triage</div>
+            <div class="arch-step-label">Deterministic Tier-1 filter</div>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-step">
+            <div class="arch-step-kicker">02 · LangGraph</div>
+            <div class="arch-step-label">Context · Behavioral · Peer · Typology</div>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-step">
+            <div class="arch-step-kicker">03 · Inference</div>
+            <div class="arch-step-label">Fine-tuned Gemma 4B on vLLM</div>
+          </div>
+          <span class="arch-arrow">→</span>
+          <div class="arch-step">
+            <div class="arch-step-kicker">04 · Gate</div>
+            <div class="arch-step-label">Evidence-first decision logic</div>
+          </div>
+        </div>
+
+        <ul class="exp-bullets">
+          <li>Built an agentic AML alert optimization layer processing <strong>160K alerts/month</strong>, combining deterministic Tier-1 triage with selective <strong>LangGraph</strong> multi-agent investigation for ambiguous and higher-risk alerts — reducing analyst false positives by <strong>~29%</strong> with <strong>zero false negatives</strong> on a labeled evaluation set.</li>
+          <li>Designed <strong>four specialized agents</strong> — <strong>Context, Behavioral, Peer, and Typology</strong> — analyzing customer history, transaction behavior, peer patterns, and AML typologies using structured data tools and RAG-grounded evidence with parallel execution and controlled finding aggregation.</li>
+          <li>Fine-tuned <strong>Gemma 4B</strong> using <strong>NVIDIA NeMo &amp; LoRA</strong> on domain-specific AML datasets across the full SLM lifecycle (data prep, synthetic data generation, validation, benchmarking, fine-tuning, and evaluation) for private internal inference without external LLM API dependencies.</li>
+          <li>Deployed the fine-tuned SLM via <strong>vLLM</strong> with an OpenAI-compatible API for scalable concurrent agent workloads, paired with an <strong>evidence-first deterministic decision gate</strong> separating probabilistic LLM analysis from reproducible, auditable AML dispositions.</li>
+        </ul>
+
+        <div class="project-tags">
+          <span class="tag">LangGraph</span>
+          <span class="tag">Gemma 4B</span>
+          <span class="tag">NVIDIA NeMo</span>
+          <span class="tag">LoRA</span>
+          <span class="tag">vLLM</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">RAG</span>
+          <span class="tag">AWS</span>
+        </div>
+      </article>
+
+      <!-- Engagement 2: ManpowerGroup DocMind -->
+      <article class="engagement-card fade-in">
+        <div class="engagement-top">
+          <h3 class="engagement-title">DocMind — Internal Enterprise RAG Platform</h3>
+          <span class="engagement-client">ManpowerGroup</span>
+        </div>
+        <p class="engagement-sub">Access-controlled natural language search over policies, SOPs, and operational documents.</p>
+
+        <ul class="exp-bullets">
+          <li>Built an enterprise RAG platform enabling ManpowerGroup employees to query internal policies, SOPs, guidelines, and operational documents in natural language, returning <strong>grounded answers with document-level citations</strong>.</li>
+          <li>Designed the end-to-end RAG pipeline covering <strong>asynchronous document ingestion</strong>, chunking, embeddings, access-controlled retrieval, <strong>Azure AI Search</strong> hybrid retrieval (vector + keyword) with semantic ranking, prompt construction, and structured LLM responses.</li>
+          <li>Implemented production security and reliability controls including <strong>identity-aware document authorization</strong>, <strong>PII redaction (Presidio)</strong>, prompt-injection detection, rate limiting, Redis semantic caching, response validation, and failure handling.</li>
+          <li>Deployed on <strong>Azure</strong> with scalable FastAPI services, managed search and storage, centralized observability, cost and latency monitoring, and automated RAG evaluation.</li>
+        </ul>
+
+        <div class="project-tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">Azure AI Search</span>
+          <span class="tag">Azure OpenAI</span>
+          <span class="tag">Redis</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Presidio</span>
+          <span class="tag">Docker</span>
+        </div>
+      </article>
 
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects">
-    <p class="section-label">Projects</p>
+    <p class="section-label">Open Source &amp; Builds</p>
     <h2 class="section-title">Side <em>work.</em></h2>
-    <p class="section-sub">Production-grade builds deployed independently.</p>
+    <p class="section-sub">Independent agentic and LLM engineering builds on GitHub.</p>
 
     <div class="projects-grid">
 
-      <a href="https://github.com/multiverseofShiv/DocMind" target="_blank" class="project-item fade-in">
+      <a href="https://github.com/multiverseofShiv/AgentForge" target="_blank" rel="noopener noreferrer" class="project-item fade-in">
         <span class="project-num">01</span>
         <div>
-          <div class="project-name">DocMind</div>
-          <div class="project-desc">Multi-tenant RAG system with hybrid retrieval (BM25 + dense + RRF) and BGE cross-encoder reranking — recall@5 lifted from 0.71 → 0.86 on a 50-question golden set. Redis semantic cache cut LLM cost by 55% and p95 latency from 3.2s → 2.1s. RAGAS eval (faithfulness 0.87, context precision 0.83) runs in CI on every PR.</div>
-          <div class="project-tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">LangChain</span>
-            <span class="tag">Qdrant</span>
-            <span class="tag">Redis</span>
-            <span class="tag">BGE</span>
-            <span class="tag">RAGAS</span>
-            <span class="tag">Docker</span>
-          </div>
-        </div>
-        <span class="project-arrow">↗</span>
-      </a>
-
-      <a href="https://github.com/multiverseofShiv/AgentForge" target="_blank" class="project-item fade-in">
-        <span class="project-num">02</span>
-        <div>
           <div class="project-name">AgentForge</div>
-          <div class="project-desc">LangGraph HITL multi-agent system — Supervisor routes to Researcher / Writer / Reviewer / SQL agents with a writer-reviewer critic loop (max 3 iterations). QLoRA fine-tuned Phi-3-mini router (Unsloth, rank-16) on 500 synthetic queries: intent accuracy 78% → 94% at 12× lower cost than GPT-4o routing. Live trajectory streamed via FastAPI WebSocket.</div>
+          <div class="project-desc">LangGraph HITL multi-agent system — Supervisor routes to Researcher / Writer / Reviewer / SQL agents with a writer-reviewer critic loop (max 3 iterations). QLoRA fine-tuned Phi-3-mini router (Unsloth, rank-16) on 500 synthetic queries lifted intent accuracy from 78% → 94% at 12× lower cost than GPT-4o routing, with live trajectory streaming via FastAPI WebSockets.</div>
           <div class="project-tags">
             <span class="tag">LangGraph</span>
             <span class="tag">QLoRA</span>
@@ -717,6 +1000,18 @@ footer {
         <span class="project-arrow">↗</span>
       </a>
 
+      <a href="https://github.com/multiverseofshiv" target="_blank" rel="noopener noreferrer" class="project-item fade-in">
+        <span class="project-num">02</span>
+        <div>
+          <div class="project-name">More on GitHub</div>
+          <div class="project-desc">Explore experiments, RAG benchmarks, evaluation harnesses, and fine-tuning scripts on my GitHub profile.</div>
+          <div class="project-tags">
+            <span class="tag">github.com/multiverseofshiv</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </a>
+
     </div>
   </section>
 
@@ -724,32 +1019,32 @@ footer {
   <section id="stack">
     <p class="section-label">Stack</p>
     <h2 class="section-title">Tools I <em>work with.</em></h2>
-    <p class="section-sub">The ecosystem I live in day to day.</p>
+    <p class="section-sub">Core technologies across agentic orchestration, retrieval, fine-tuning, and cloud deployment.</p>
 
     <div class="stack-grid fade-in">
       <div class="stack-cell">
-        <div class="stack-cat">GenAI / LLM</div>
-        <div class="stack-items">LangChain (LCEL), LangGraph, CrewAI, LlamaIndex, Azure OpenAI, Gemini (Vertex AI), Groq, Ollama</div>
+        <div class="stack-cat">Agentic AI</div>
+        <div class="stack-items">Multi-Agent Systems, LangGraph, Tool Calling, MCP, ReAct, CrewAI</div>
       </div>
       <div class="stack-cell">
-        <div class="stack-cat">RAG & Retrieval</div>
-        <div class="stack-items">Hybrid search (Dense + BM25 + RRF), BGE cross-encoder reranking, HyDE, multi-query rewriting, RAGAS</div>
+        <div class="stack-cat">LLMs &amp; RAG</div>
+        <div class="stack-items">LangChain, Azure OpenAI, Gemini, Azure AI Search, Hybrid Search, Semantic Reranking, HyDE</div>
       </div>
       <div class="stack-cell">
-        <div class="stack-cat">Fine-Tuning</div>
-        <div class="stack-items">QLoRA (Unsloth, rank-16), PEFT, TRL SFTTrainer, HuggingFace, GGUF export & Ollama serving</div>
+        <div class="stack-cat">Fine-Tuning &amp; Serving</div>
+        <div class="stack-items">Gemma 4B, NVIDIA NeMo, LoRA / QLoRA, vLLM, Synthetic Data Generation, ML/DL</div>
       </div>
       <div class="stack-cell">
-        <div class="stack-cat">Vector DBs</div>
-        <div class="stack-items">Qdrant (multi-tenant), FAISS, ChromaDB, pgvector</div>
+        <div class="stack-cat">Security &amp; Evaluation</div>
+        <div class="stack-items">LLM-as-a-Judge, Langfuse, Presidio (PII Redaction), Prompt-Injection Detection, RAG Evaluation</div>
       </div>
       <div class="stack-cell">
-        <div class="stack-cat">Frameworks & APIs</div>
-        <div class="stack-items">Python, FastAPI, Pydantic, SQLAlchemy, Streamlit, SSE & WebSocket streaming</div>
+        <div class="stack-cat">Backend &amp; Data</div>
+        <div class="stack-items">Python, FastAPI, Pydantic, SQL, PostgreSQL, Redis (Semantic Cache)</div>
       </div>
       <div class="stack-cell">
-        <div class="stack-cat">LLMOps & DevOps</div>
-        <div class="stack-items">LangSmith, Langfuse (self-hosted), Redis semantic cache, Docker, GitHub Actions, Azure Container Apps, Render, HF Spaces</div>
+        <div class="stack-cat">Cloud &amp; DevOps</div>
+        <div class="stack-items">AWS, Azure, Docker, Git, Async Ingestion Pipelines, OpenAI-Compatible Serving</div>
       </div>
     </div>
   </section>
@@ -762,12 +1057,10 @@ footer {
     <div class="edu-card fade-in">
       <div>
         <div class="edu-degree">B.Tech in Electrical Engineering</div>
-        <div class="edu-school">United College of Engineering and Research, Prayagraj</div>
+        <div class="edu-school">United College of Engineering and Research · Prayagraj, Uttar Pradesh, India</div>
         <div class="edu-period">Aug 2018 — Jun 2022</div>
       </div>
       <div class="edu-stat">
-        <div class="edu-num">7.8</div>
-        <div class="edu-num-label">GPA / 10</div>
       </div>
     </div>
   </section>
@@ -778,12 +1071,18 @@ footer {
       <p class="section-label">Contact</p>
       <h2 class="contact-title">Let's <em>build together.</em></h2>
       <p class="contact-desc">
-        RAG pipelines. Agentic workflows. LLM fine-tuning. Legacy modernisation. If you're shipping AI and want someone who's done it in production — reach out.
+        Multi-agent orchestration. Enterprise RAG. Domain SLM fine-tuning. Private vLLM inference. If you're shipping production AI systems and want an engineer who owns the stack end to end — let's talk.
       </p>
-      <div class="contact-links">
-        <a href="mailto:ravyendrasingh@gmail.com" class="btn btn-primary">Get in Touch →</a>
-        <a href="https://www.linkedin.com/in/ravyendra-singh/" class="btn btn-ghost" target="_blank">LinkedIn →</a>
+      <div class="contact-direct">
+        <a href="mailto:ravyendrasingh@gmail.com">ravyendrasingh@gmail.com</a>
+        <a href="tel:+919983336424">+91 99833 36424</a>
       </div>
+      <div class="contact-links">
+        <a href="mailto:ravyendrasingh@gmail.com" class="btn btn-primary">Email Me →</a>
+        <a href="https://www.linkedin.com/in/ravyendra-singh/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+        <a href="https://github.com/multiverseofshiv" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -792,14 +1091,15 @@ footer {
 <footer>
   <span class="footer-name">Ravyendra Singh</span>
   <ul class="footer-links">
-    <li><a href="https://github.com/multiverseofshiv" target="_blank">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/ravyendra-singh/" target="_blank">LinkedIn</a></li>
+    <li><a href="https://github.com/multiverseofshiv" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/ravyendra-singh/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
     <li><a href="mailto:ravyendrasingh@gmail.com">Email</a></li>
   </ul>
-  <span class="footer-copy">© 2026 Ravyendra Singh · New Delhi</span>
+  <span class="footer-copy">© 2026 Ravyendra Singh · Bengaluru, India</span>
 </footer>
 
 <script>
+// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -807,26 +1107,96 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(e.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
 document.querySelectorAll('.fade-in').forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 80 + 'ms';
+  el.style.transitionDelay = (i % 4) * 70 + 'ms';
   observer.observe(el);
 });
 
-// Active nav link on scroll
+// Active nav link & scroll progress bar
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const progressBar = document.getElementById('scrollProgress');
 
-window.addEventListener('scroll', () => {
+function onScroll() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar && docHeight > 0) {
+    progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
+  }
   let current = '';
   sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    if (scrollTop >= s.offsetTop - 120) current = s.id;
   });
   navLinks.forEach(a => {
-    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
   });
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Light / Dark theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const iconSun = document.getElementById('iconSun');
+const iconMoon = document.getElementById('iconMoon');
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    iconSun.style.display = 'block';
+    iconMoon.style.display = 'none';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    iconSun.style.display = 'none';
+    iconMoon.style.display = 'block';
+  }
+}
+
+try {
+  const savedTheme = localStorage.getItem('portfolio_theme');
+  if (savedTheme === 'dark') applyTheme('dark');
+} catch (err) {}
+
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('portfolio_theme', next); } catch (err) {}
 });
+
+// Copy email button with fallback
+const copyBtn = document.getElementById('copyEmailBtn');
+let copyTimer = null;
+
+copyBtn.addEventListener('click', () => {
+  const email = copyBtn.getAttribute('data-email');
+  const markCopied = () => {
+    copyBtn.textContent = 'Copied ✓';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(markCopied).catch(() => fallbackCopy(email, markCopied));
+  } else {
+    fallbackCopy(email, markCopied);
+  }
+});
+
+function fallbackCopy(text, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    onSuccess();
+  } catch (err) {}
+  document.body.removeChild(ta);
+}
 </script>
 </body>
 </html>
