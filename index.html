@@ -1003,8 +1003,8 @@ footer {
   <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#experience">Experience</a></li>
-      <li class="hide-sm"><a href="#projects">Projects</a></li>
       <li><a href="#blogs">Blogs</a></li>
+      <li class="hide-sm"><a href="#projects">Projects</a></li>
       <li><a href="#stack">Stack</a></li>
       <li class="hide-sm"><a href="#education">Education</a></li>
       <li><a href="#contact" class="cta">Say hello →</a></li>
@@ -1153,7 +1153,15 @@ footer {
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- BLOGS / WRITING -->
+  <section id="blogs">
+    <p class="section-label">Writing</p>
+    <h2 class="section-title">Technical <em>blogs.</em></h2>
+    <p class="section-sub">Deep dives on multi-agent architectures, SLM fine-tuning, and enterprise RAG in production. Click any post to read.</p>
+    <div class="blog-list" id="blogList"></div>
+  </section>
+
+<!-- PROJECTS -->
   <section id="projects">
     <p class="section-label">Open Source &amp; Builds</p>
     <h2 class="section-title">Side <em>work.</em></h2>
@@ -1192,14 +1200,6 @@ footer {
       </a>
 
     </div>
-  </section>
-
-  <!-- BLOGS / WRITING -->
-  <section id="blogs">
-    <p class="section-label">Writing</p>
-    <h2 class="section-title">Technical <em>blogs.</em></h2>
-    <p class="section-sub">Deep dives on multi-agent architectures, SLM fine-tuning, and enterprise RAG in production. Click any post to read.</p>
-    <div class="blog-list" id="blogList"></div>
   </section>
 
   <!-- STACK -->
@@ -1300,6 +1300,33 @@ footer {
 // - Leave `url: ''` and fill `content` (HTML) to open the in-page reader modal.
 // - Leave both empty to show a "Coming soon" badge.
 const BLOG_POSTS = [
+{
+    date: 'Dec 2026',
+    readTime: '4 min read',
+    title: 'Why We Replaced an External LLM API with a Fine-Tuned Small Language Model',
+    summary: 'How we replaced an external LLM API with a fine-tuned Gemma 4 E4B model—using QLoRA, QAT int4 quantization, and shadow testing for private, sub-250 ms inference on a single L4 GPU.',
+    tags: ['Gemma 4 E4B', 'SLM', 'QLoRA', 'Deployment'],
+    url: '',
+    content: `
+      <p>When building AI applications, using an external LLM API is often the easiest way to get started. But as applications scale, data privacy, response speed, reliability, and control over the model become equally important.</p>
+      <p>That led us to explore a different approach: <strong>fine-tuning and hosting our own Small Language Model (SLM)</strong> instead of depending entirely on an external API.</p>
+      <h4>Why We Chose Gemma 4 E4B (Apache 2.0)</h4>
+      <ul>
+        <li><strong>Data privacy</strong> — keep sensitive information within our own secure cloud environment (VPC).</li>
+        <li><strong>Predictable speed</strong> — achieve under 250 ms Time to First Token (TTFT), without external API delays or rate limits.</li>
+        <li><strong>Greater control</strong> — avoid unexpected model changes, API disruptions, and forced model retirements.</li>
+        <li><strong>Task-specific accuracy</strong> — deliver the required accuracy for a narrow, high-volume business task.</li>
+      </ul>
+      <h4>How We Made It Production-Ready</h4>
+      <ul>
+        <li><strong>Better data</strong> — used 2,000 verified examples instead of 10,000 noisy ones.</li>
+        <li><strong>Efficient training</strong> — applied QLoRA, keeping training memory below 10 GB VRAM.</li>
+        <li><strong>Optimized deployment</strong> — used Google's QAT int4 checkpoint to reduce model size from 15.1 GB to approximately 4.2 GB, enabling deployment on a single 24 GB NVIDIA L4 GPU.</li>
+        <li><strong>Safe rollout</strong> — conducted two weeks of shadow testing and retained a frontier API fallback for invalid outputs.</li>
+      </ul>
+      <p><strong>The takeaway:</strong> Bigger models aren't always the right choice. The best model is the one that meets your application's specific requirements for accuracy, speed, privacy, and reliability.</p>
+    `
+  },
   {
     date: 'Dec 2026',
     readTime: '7 min read',
